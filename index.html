@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СОК — Стратегический отчёт | ГК 21 Век | 2025–2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --orange: #d29922;
+    --purple: #a371f7;
+    --teal: #39d353;
+    --trauma: #e8a838;
+    --surgery: #58a6ff;
+    --lor: #a371f7;
+    --gyn: #f78166;
+    --uro: #3fb950;
+    --anest: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; }
+  
+  .header { background: linear-gradient(135deg, #1a2332 0%, #0d1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .header-left h1 { font-size: 22px; font-weight: 600; color: var(--text); }
+  .header-left .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .header-right { text-align: right; }
+  .header-right .badge { background: #1f3d20; color: var(--green); border: 1px solid #2ea043; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 500; }
+  .header-right .loss-badge { background: #3d1f1f; color: var(--red); border: 1px solid #da3633; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 500; margin-left: 8px; }
+
+  .container { padding: 24px 32px; max-width: 1600px; margin: 0 auto; }
+  
+  /* KPI CARDS */
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .kpi-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .kpi-card .value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1; }
+  .kpi-card .sub-val { font-size: 12px; margin-top: 6px; }
+  .kpi-card .up { color: var(--green); }
+  .kpi-card .down { color: var(--red); }
+  .kpi-card .warn { color: var(--orange); }
+  .kpi-card .neutral { color: var(--muted); }
+  .kpi-card.alert { border-color: var(--red); background: #1a0d0d; }
+  .kpi-card.success { border-color: var(--green); background: #0d1a10; }
+  .kpi-card.warning { border-color: var(--orange); background: #1a1400; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 24px; }
+  .section-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .section-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* 2-COL GRID */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* CHART CARDS */
+  .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .chart-card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .chart-wrapper { position: relative; height: 220px; }
+  .chart-wrapper-sm { position: relative; height: 180px; }
+  .chart-wrapper-lg { position: relative; height: 280px; }
+
+  /* TABLES */
+  .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .table-card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { color: var(--muted); font-weight: 500; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
+  td { padding: 8px 10px; border-bottom: 1px solid #21262d; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  .tag { display: inline-block; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 500; }
+  .tag-green { background: #1f3d20; color: var(--green); }
+  .tag-red { background: #3d1f1f; color: var(--red); }
+  .tag-orange { background: #3d2e00; color: var(--orange); }
+  .tag-blue { background: #1a2f4d; color: var(--accent); }
+  .tag-gray { background: var(--surface2); color: var(--muted); }
+
+  /* HYPOTHESES */
+  .hypo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hypo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .hypo-card .num { font-size: 28px; font-weight: 800; color: var(--border); line-height: 1; margin-bottom: 8px; }
+  .hypo-card .title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .hypo-card .desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .hypo-card .impact { margin-top: 12px; font-size: 13px; font-weight: 600; }
+  .hypo-card.h1 { border-left: 3px solid var(--trauma); }
+  .hypo-card.h2 { border-left: 3px solid var(--surgery); }
+  .hypo-card.h3 { border-left: 3px solid var(--lor); }
+  .hypo-card.h4 { border-left: 3px solid var(--gyn); }
+  .hypo-card.h5 { border-left: 3px solid var(--uro); }
+  .hypo-card.h6 { border-left: 3px solid var(--orange); }
+
+  /* MODEL SECTION */
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .model-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .model-card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .model-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .model-item:last-child { border-bottom: none; }
+  .model-item .item-label { color: var(--muted); font-size: 12px; }
+  .model-item .item-val { font-weight: 600; font-size: 13px; }
+  .bar-row { margin-top: 4px; }
+  .bar-bg { background: var(--border); border-radius: 3px; height: 6px; }
+  .bar-fill { height: 6px; border-radius: 3px; }
+
+  /* ALERTS */
+  .alert-box { background: #1a0d0d; border: 1px solid #5a1d1d; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; }
+  .alert-box.info { background: #0d1a2d; border-color: #1d3a5a; }
+  .alert-box.warn { background: #1a1400; border-color: #5a4a00; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .alert-text strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .alert-text span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  
+  .footer { text-align: center; padding: 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 40px; }
+  
+  /* Progress bar for cost structure */
+  .cost-row { margin: 8px 0; }
+  .cost-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+  .cost-label span:first-child { color: var(--muted); }
+  .cost-label span:last-child { font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>📊 СОК — Стационар Одного Дня | Аналитика</h1>
+    <div class="sub">ГК 21 Век · Энгельса, 107 · Июль 2025 – Февраль 2026 + Годовой отчёт 2025</div>
+  </div>
+  <div class="header-right">
+    <span class="badge">📈 +43,4% к 2024</span>
+    <span class="loss-badge">⚠️ Убыток −23,1 млн ₽</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI TOP ROW -->
+  <div class="kpi-grid">
+    <div class="kpi-card success">
+      <div class="label">Выручка 2025 (факт)</div>
+      <div class="value">218 млн ₽</div>
+      <div class="sub-val up">↑ +43,4% к 2024 · 152 млн</div>
+    </div>
+    <div class="kpi-card alert">
+      <div class="label">ФР полный 2025</div>
+      <div class="value" style="color:var(--red)">−23,1 млн ₽</div>
+      <div class="sub-val down">Расходы 110,6% от выручки</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="label">ФОТ / Выручка</div>
+      <div class="value" style="color:var(--orange)">54,7%</div>
+      <div class="sub-val warn">119 млн ₽ · Критично высокий</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Пик месяц (февраль '25)</div>
+      <div class="value">20,0 млн ₽</div>
+      <div class="sub-val neutral">236 пациентов · 520 визитов</div>
+    </div>
+    <div class="kpi-card alert">
+      <div class="label">Январь 2026 (YoY)</div>
+      <div class="value" style="color:var(--red)">−4,2%</div>
+      <div class="sub-val down">Февраль 2026: −16,9% к пр.г.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Ср. чек / пациент (2025)</div>
+      <div class="value">~85 тыс ₽</div>
+      <div class="sub-val neutral">80 тыс без расходных материалов</div>
+    </div>
+  </div>
+
+  <!-- REVENUE TREND -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--accent)"></div>
+      Динамика выручки по месяцам
+    </div>
+    <div class="chart-card">
+      <div class="legend-row">
+        <div class="legend-item"><div class="legend-dot" style="background:#58a6ff"></div>2025</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#444c56"></div>2024</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f85149"></div>2026</div>
+      </div>
+      <div class="chart-wrapper-lg">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTIONS + PATIENTS -->
+  <div class="two-col section">
+    <div class="chart-card">
+      <h3>Структура выручки по направлениям (авг 25 – фев 26)</h3>
+      <div class="chart-wrapper-lg">
+        <canvas id="directionsChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Пациенты и средний чек (июл 25 – фев 26)</h3>
+      <div class="chart-wrapper-lg">
+        <canvas id="patientsChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФИНАНСОВАЯ МОДЕЛЬ + СТРУКТУРА ЗАТРАТ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--orange)"></div>
+      Финансовая модель СОК — 2025 год
+    </div>
+    <div class="model-grid">
+      <div class="model-card">
+        <h3>P&L — факт vs. модель 100% белая</h3>
+        <div class="model-item">
+          <span class="item-label">Выручка</span>
+          <span class="item-val" style="color:var(--green)">217 972 351 ₽</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">Расходы (факт)</span>
+          <span class="item-val" style="color:var(--red)">241 117 583 ₽ <span style="color:var(--muted);font-weight:400">(110,6%)</span></span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">ФР по произ. расходам</span>
+          <span class="item-val" style="color:var(--green)">+28 555 515 ₽</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">ФР полный (факт)</span>
+          <span class="item-val" style="color:var(--red)">−23 145 232 ₽</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">ФР полный (100% белая)</span>
+          <span class="item-val" style="color:var(--red)">−55 114 739 ₽</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">ОХР (аллокировано, 10%)</span>
+          <span class="item-val" style="color:var(--orange)">−21 797 235 ₽</span>
+        </div>
+      </div>
+      <div class="model-card">
+        <h3>Структура затрат (доля в выручке)</h3>
+        <div class="cost-row">
+          <div class="cost-label"><span>ФОТ производственный</span><span style="color:var(--red)">54,7%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:54.7%;background:var(--red)"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>Расходные материалы</span><span style="color:var(--orange)">18,8%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:18.8%;background:var(--orange)"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>ОХР (аллокация)</span><span style="color:var(--muted)">10,0%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:10%;background:#8b949e"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>Аренда и содержание (ОПР)</span><span style="color:var(--muted)">5,7%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:5.7%;background:#6e7681"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>Оборудование</span><span style="color:var(--muted)">7,5%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:7.5%;background:#6e7681"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>Амортизация</span><span style="color:var(--muted)">3,9%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:3.9%;background:#6e7681"></div></div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-label"><span>Инвестиционные расходы</span><span style="color:var(--muted)">2,9%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:2.9%;background:#6e7681"></div></div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6">
+          ⚠️ Рост ФОТ операторов: 2023→35 млн, 2024→48 млн, 2025→65+ млн. Темп роста ФОТ опережает темп роста выручки.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORICAL + DIRECTIONS TABLE -->
+  <div class="two-col section">
+    <div class="chart-card">
+      <h3>Исторический рост выручки СОК (2021–2025)</h3>
+      <div class="chart-wrapper">
+        <canvas id="historyChart"></canvas>
+      </div>
+    </div>
+    <div class="table-card">
+      <h3>Выручка по направлениям — последние 8 месяцев (тыс ₽)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Направление</th>
+            <th>Июл'25</th>
+            <th>Сен'25</th>
+            <th>Ноя'25</th>
+            <th>Янв'26</th>
+            <th>Фев'26</th>
+            <th>Тренд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color:var(--trauma)">Травматология</b></td>
+            <td>4 320</td>
+            <td>5 661</td>
+            <td>5 182</td>
+            <td>4 973</td>
+            <td>5 081</td>
+            <td><span class="tag tag-green">Стабильно</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--lor)">ЛОР</b></td>
+            <td>2 322</td>
+            <td>1 785</td>
+            <td>3 122</td>
+            <td>3 195</td>
+            <td>2 817</td>
+            <td><span class="tag tag-blue">Волатильно↑</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--surgery)">Хирургия</b></td>
+            <td>2 301</td>
+            <td>2 669</td>
+            <td>3 090</td>
+            <td>1 570</td>
+            <td>2 679</td>
+            <td><span class="tag tag-orange">Нестабильно</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--gyn)">Гинекология</b></td>
+            <td>1 070</td>
+            <td>1 178</td>
+            <td>1 366</td>
+            <td>580</td>
+            <td>1 466</td>
+            <td><span class="tag tag-orange">Сезонность</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--uro)">Урология</b></td>
+            <td>1 274</td>
+            <td>1 083</td>
+            <td>1 129</td>
+            <td>875</td>
+            <td>999</td>
+            <td><span class="tag tag-red">Обвал vs 2024</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--accent)">Эндоскопия</b></td>
+            <td>497</td>
+            <td>400</td>
+            <td>598</td>
+            <td>532</td>
+            <td>479</td>
+            <td><span class="tag tag-gray">Стабильно</span></td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--muted)">Офтальмология</b></td>
+            <td>182</td>
+            <td>28</td>
+            <td>167</td>
+            <td>130</td>
+            <td>65</td>
+            <td><span class="tag tag-red">Деградирует</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--red)"></div>
+      Ключевые сигналы 2026 — требуют управленческого внимания
+    </div>
+    <div class="alert-box">
+      <div class="alert-icon">🔴</div>
+      <div class="alert-text">
+        <strong>Выручка 2026 ниже 2025: Янв −4,2%, Фев −16,9%</strong>
+        <span>За январь–февраль 2026 суммарно 31,9 млн ₽ vs 35,9 млн ₽ годом ранее (−11,3%). При 2025-ом ФОТ и расходах — убыток в 2026 структурно ухудшается. Без роста выручки до ~250–260 млн ₽ в год выход на безубыточность невозможен.</span>
+      </div>
+    </div>
+    <div class="alert-box">
+      <div class="alert-icon">🟠</div>
+      <div class="alert-text">
+        <strong>Урология: коллапс с 27 млн (2024) до 20,5 млн (2025) — падение 24,3%</strong>
+        <span>В 2024 урология давала 27 млн ₽/год (17,8% выручки), в 2025 — 20,5 млн (9,4%). Месячная волатильность критическая: от 0,4 млн до 4 млн. Необходимо выяснить причину — потеря хирурга, конкурент, изменение маршрутизации пациентов.</span>
+      </div>
+    </div>
+    <div class="alert-box warn">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text">
+        <strong>ФОТ операторов 2025: ~65 млн ₽ (+60% к 2024, +130% к 2023)</strong>
+        <span>Зарплата привязана к выработке — это правильно. Но при текущем % от выработки объём операций ещё недостаточен для покрытия фиксированных накладных. Задача 2026: не сокращать %, а нарастить поток на 15–20% (≈260–280 пациентов/мес). Это разные управленческие действия.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNDERSTANDING MODEL -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--purple)"></div>
+      Модель работы СОК
+    </div>
+    <div class="two-col">
+      <div class="table-card">
+        <h3>💳 Структура плательщиков (февраль 2026)</h3>
+        <div class="model-item">
+          <span class="item-label">Наличный (коммерция)</span>
+          <span class="item-val" style="color:var(--green)">~95,1%</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">СК факт (страховые)</span>
+          <span class="item-val">~2,0%</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">КК (корп. клиенты)</span>
+          <span class="item-val">~2,4%</span>
+        </div>
+        <div class="model-item">
+          <span class="item-label">Депозит</span>
+          <span class="item-val">~0,5%</span>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted)">
+          ⚡ Почти 100% — коммерческий пациент. Страховые (ДМС) — 2% при рыночной норме 30–40% у сопоставимых хирургических клиник.
+        </div>
+      </div>
+      <div class="table-card">
+        <h3>📊 Выручка по направлениям 2025</h3>
+        <div class="chart-wrapper">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE INTRO -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--accent)"></div>
+      Аналитический нарратив — что говорят данные
+    </div>
+    <div class="two-col">
+      <div class="table-card">
+        <h3>История роста и где находится СОК сейчас</h3>
+        <div style="font-size:13px;color:var(--muted);line-height:1.9">
+          <p style="margin-bottom:10px">СОК начинал с малых объёмов и последовательно расширялся: <b style="color:var(--text)">26,9 млн ₽ в 2021 → 56,5 млн в 2022 → 92,9 млн в 2023 → 152 млн в 2024 → 218 млн в 2025</b>. Каждый год — прирост на 40–60%. Подразделение доказало рыночный спрос и нарастило масштаб.</p>
+          <p style="margin-bottom:10px">Рост сопровождался инвестициями в оборудование и инфраструктуру. Текущий убыток −23,1 млн ₽ — следствие того, что модель работы пока не позволяет полностью окупить эти инвестиции при нынешнем объёме. Путь к рентабельности — через более эффективное использование уже созданных мощностей: <b style="color:var(--text)">больше пациентов через те же залы, тот же персонал, то же оборудование.</b></p>
+          <p>Ориентир известен: в <b style="color:var(--text)">феврале 2025 СОК сделал 20,04 млн ₽ при 236 пациентах</b> — это доказанный результат в рамках существующей инфраструктуры. В феврале 2026 — 16,7 млн при 189 пациентах. Разрыв в 3,4 млн объясняется исключительно <b style="color:var(--red)">−47 пациентами</b>: средний чек в феврале 2026 даже выше (88 тыс против 85 тыс годом ранее). Задача сформулирована: восстановить объём до 230–240 пациентов в месяц.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <h3>Что данные говорят о природе проблемы</h3>
+        <div style="font-size:13px;color:var(--muted);line-height:1.9">
+          <p style="margin-bottom:8px"><b style="color:var(--orange)">Объём — первичный рычаг.</b> Средний чек по 2025 году — 85 тыс ₽. Разброс по месяцам: от 71 тыс (июнь) до 89 тыс (октябрь). При этом апрель имел максимум пациентов (240), но один из минимальных чеков (74 тыс). Чек и объём не ходят синхронно — это разные переменные. Главная переменная для выручки — количество пациентов.</p>
+          <p style="margin-bottom:8px"><b style="color:var(--orange)">Урология потеряла 6,5 млн/год.</b> 2024 — 27 млн, 2025 — 20,5 млн. За тот же период травматология выросла с 30 до 45 млн. Рыночное объяснение исключено: причина операционная.</p>
+          <p style="margin-bottom:8px"><b style="color:var(--orange)">Хирургия нестабильна при наличии потенциала.</b> Октябрь–ноябрь 2025 — 3,5 и 3,1 млн. Август — 991 тыс. Январь 2026 — 1,6 млн. Потенциал доказан, воспроизводимость — не обеспечена.</p>
+          <p style="padding:10px 12px;background:#1a0d0d;border-left:3px solid var(--red);border-radius:3px;color:var(--muted)"><b style="color:var(--red)">Сигнал 2026:</b> январь −4,2%, февраль −16,9% к году назад — суммарно −3,4 млн за два месяца. Мощности созданы, инвестиции сделаны — убыток при снижении объёма расширяется. Работа по драйверам ниже носит характер срочности.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRIVERS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--green)"></div>
+      Драйверы роста 2026 — обоснование через данные
+    </div>
+    <div class="hypo-grid">
+      <div class="hypo-card h1">
+        <div class="num">01</div>
+        <div class="title">Урология: восстановление утраченной выручки</div>
+        <div class="desc">В 2024 году направление генерировало 27 млн ₽ (17,8% выручки). В 2025-м — 20,5 млн (9,4%), при этом в октябре выручка упала до 380 тыс ₽ — уровня одной операции. Травматология за тот же период выросла на 51%. Это исключает объяснение рыночной конъюнктурой: падение урологии имеет операционную, а не спросовую природу. Восстановление до уровня 2024 года — приоритет №1, так как это управляемый результат.</div>
+        <div class="impact"><span class="tag tag-green">Потенциал: +6–8 млн ₽/год</span></div>
+      </div>
+      <div class="hypo-card h2">
+        <div class="num">02</div>
+        <div class="title">Средний чек: управление структурой операционной программы</div>
+        <div class="desc">Средний чек 2025 — 85 тыс ₽ (с расходными материалами). Разброс значительный: от 71 тыс в июне до 89 тыс в октябре. Важно: апрель имел максимум пациентов (240), но чек 74 тыс — один из минимальных. Октябрь — только 205 пациентов, но чек 89 тыс, потому что хирургия дала 3,5 млн при одновременной загрузке. Январь 2026: те же 188 пациентов, что в августе, но чек 81 тыс вместо 75 тыс — хирургия 1,6 млн против 991 тыс. Рычаг: заполнять операционное расписание приоритетно высокомаржинальными нозологиями (хирургия, ЛОР), а не допускать их выпадения в отдельные месяцы.</div>
+        <div class="impact"><span class="tag tag-orange">Потенциал: +10–15 млн ₽/год при стабилизации чека на 86–89 тыс</span></div>
+      </div>
+      <div class="hypo-card h3">
+        <div class="num">03</div>
+        <div class="title">Хирургия: перевод потенциала в стабильный результат</div>
+        <div class="desc">Октябрь–ноябрь 2025 показали, что хирургия способна генерировать 3,1–3,5 млн/мес. Среднее за 8 месяцев — 2,3 млн. Июль–август падение до 991 тыс–2,3 млн. Речь не о наращивании мощности, а об устранении просадок: формирование листа ожидания на август в июле, удержание расписания операторов в летний период. Потенциал уже подтверждён данными — осталось сделать его воспроизводимым.</div>
+        <div class="impact"><span class="tag tag-blue">Потенциал: +7–10 млн ₽/год</span></div>
+      </div>
+      <div class="hypo-card h4">
+        <div class="num">04</div>
+        <div class="title">Сезонные провалы: управляемая проблема</div>
+        <div class="desc">Август 2025 — 14,1 млн ₽ (минимум периода, −14% к июлю). Январь 2026 — 15,2 млн ₽ (−13% к декабрю). Оба провала предсказуемы за 4–6 недель. Механика проста: лист ожидания, формируемый заблаговременно, переносит отложенный спрос в провальный месяц. Цель — поднять минимальный месяц с 14 до 17 млн ₽, что само по себе закрывает разрыв с порогом безубыточности.</div>
+        <div class="impact"><span class="tag tag-blue">Потенциал: +4–6 млн ₽/год</span></div>
+      </div>
+      <div class="hypo-card h1">
+        <div class="num">05</div>
+        <div class="title">ДМС-канал: расширение по действующим договорам ГК</div>
+        <div class="desc">Страховые компании РЕСО, Альфастрахование и Ренессанс уже представлены в базе пациентов СОК. Задача — не заключать новые договоры, а расширить нозологии в существующих соглашениях ГК. Первая волна: ЛОР-хирургия и абдоминальная хирургия без расходных материалов (холецистэктомия, варикоз). Обе категории не входят в список исключений ни одного из пяти ведущих страховщиков. Целевой показатель: 15–20 страховых пациентов в месяц при среднем чеке 90 тыс ₽. Детальная матрица покрытия по направлениям — в разделе ниже.</div>
+        <div class="impact"><span class="tag tag-green">Потенциал: +15–18 млн ₽/год</span></div>
+      </div>
+      <div class="hypo-card h3">
+        <div class="num">06</div>
+        <div class="title">Офтальмология: решение о статусе направления</div>
+        <div class="desc">Направление генерирует 1,5 млн ₽/год при операционных минимумах в 28 тыс ₽/мес. Для сравнения: ЛОР в феврале 2026 дал 2,8 млн, хирургия — 2,7 млн. Офтальмология занимает операционное время, которое имеет альтернативную стоимость. Два рациональных сценария: целенаправленное развитие с привлечением хирурга по катаракте или рефракционной хирургии, либо перераспределение слотов в пользу растущих направлений. Статус-кво экономически не оправдан.</div>
+        <div class="impact"><span class="tag tag-red">Требуется управленческое решение</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROWTH DRIVERS SUMMARY -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--green)"></div>
+      Сводная таблица приоритетов — горизонт и потенциал
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th style="width:210px">Драйвер</th>
+            <th>Обоснование / действие</th>
+            <th style="width:130px">Горизонт</th>
+            <th style="width:160px">Потенциал ₽/год</th>
+            <th style="width:100px">Барьер</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">01</span></td>
+            <td><b>ДМС: ЛОР + абдоминальная хирургия</b></td>
+            <td style="font-size:12px;color:var(--muted)">Расширить нозологии по действующим договорам ГК с РЕСО, Альфой, Ренессансом. Не новый договор — обновление прейскуранта по существующему соглашению.</td>
+            <td><span class="tag tag-green">2026 Q2</span></td>
+            <td style="color:var(--green);font-weight:700">+8–12 млн</td>
+            <td><span class="tag tag-green">Низкий</span></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">02</span></td>
+            <td><b>Урология: возврат к показателям 2024</b></td>
+            <td style="font-size:12px;color:var(--muted)">Диагностировать операционную причину падения с 27 до 20,5 млн ₽. Травматология за тот же период выросла — значит, рынок не виноват. Восстановление расписания урологов.</td>
+            <td><span class="tag tag-green">2026 Q1–Q2</span></td>
+            <td style="color:var(--green);font-weight:700">+6–8 млн</td>
+            <td><span class="tag tag-orange">Средний</span></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">03</span></td>
+            <td><b>Средний чек: управление структурой программы</b></td>
+            <td style="font-size:12px;color:var(--muted)">Приоритизировать высокомаржинальные нозологии в расписании (хирургия, ЛОР). Диапазон чека 71–89 тыс — задача удерживать его в верхней части. При 200 пациентах разница в 9 тыс = 1,8 млн/мес.</td>
+            <td><span class="tag tag-green">2026 Q1–Q4</span></td>
+            <td style="color:var(--green);font-weight:700">+10–15 млн</td>
+            <td><span class="tag tag-orange">Средний</span></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">04</span></td>
+            <td><b>Хирургия: устранение сезонных провалов</b></td>
+            <td style="font-size:12px;color:var(--muted)">Лист ожидания формируется в июле под август. Потенциал 3 млн/мес подтверждён октябрём–ноябрём. Задача — воспроизводить этот результат, а не наращивать мощность.</td>
+            <td><span class="tag tag-orange">2026 Q2–Q3</span></td>
+            <td style="color:var(--orange);font-weight:700">+7–10 млн</td>
+            <td><span class="tag tag-green">Низкий</span></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">05</span></td>
+            <td><b>ДМС: гинекология, урология — вторая волна нозологий</b></td>
+            <td style="font-size:12px;color:var(--muted)">Расширить покрытие по ДМС на гинекологические (гистероскопия, лапароскопия) и урологические вмешательства. Гинекология прямо указана в программах Альфы; урология — стандартный риск без исключений у всех партнёров. Требует стандартизации прейскуранта по нозологиям и назначения ответственного за приём гарантийных писем.</td>
+            <td><span class="tag tag-orange">2026 Q4–2027</span></td>
+            <td style="color:var(--orange);font-weight:700">+5–9 млн</td>
+            <td><span class="tag tag-orange">Средний</span></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gray" style="background:#333;color:#888">—</span></td>
+            <td><b style="color:var(--muted)">Офтальмология: решение о формате</b></td>
+            <td style="font-size:12px;color:var(--muted)">Развить (рефракционная хирургия, катаракта) или перераспределить операционные слоты. Текущий объём 1,5 млн/год при альтернативной стоимости времени ОЗ не оправдан.</td>
+            <td><span class="tag tag-gray" style="background:#333;color:#888">Решение</span></td>
+            <td style="color:var(--muted);font-weight:700">TBD</td>
+            <td><span class="tag tag-gray" style="background:#333;color:#888">Решение</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding:12px 14px;background:#1a2d1a;border:1px solid #2ea043;border-radius:6px;font-size:12px;color:var(--muted)">
+        <b style="color:var(--green)">Суммарный потенциал драйверов 01–05 (горизонт 2026–2027):</b>
+        &nbsp;+39–53 млн ₽/год к базе 218 млн → промежуточный диапазон <b style="color:var(--green)">257–271 млн ₽</b>. Стратегический таргет — <b style="color:var(--green)">320 млн ₽ к 2027 году</b> (+47% к 2025): требует одновременной работы по всем пяти драйверам плюс стратегического позиционирования как центра экспертной хирургии.</div>
+    </div>
+  </div>
+
+  <!-- DMS MATRIX EMBEDDED -->
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:#58a6ff"></div>
+      Матрица ДМС-покрытия по направлениям СОК × страховщики
+    </div>
+
+    <!-- Light-theme wrapper for DMS matrix -->
+    <div style="border-radius:10px;overflow:hidden;border:1px solid #30363d;">
+    <div style="background:#f5f4f0;color:#111;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;">
+
+    <style>
+      .dm-legend { display:flex;gap:16px;padding:12px 20px;background:#ebebea;border-bottom:1px solid #d8d6d0;flex-wrap:wrap;align-items:center; }
+      .dm-badge { display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;font-family:monospace;border:1px solid; }
+      .dm-green  { background:#e8f5ec;color:#1a6e2e;border-color:#6dbf82; }
+      .dm-yellow { background:#fff9e0;color:#7a5c00;border-color:#f0c840; }
+      .dm-red    { background:#fdecea;color:#891818;border-color:#e87070; }
+      .dm-blue   { background:#e8f0fb;color:#0e3d7a;border-color:#6699dd; }
+      .dm-gray   { background:#f0f0ee;color:#888;border-color:#d8d6d0; }
+
+      .dm-note { background:#fff8e6;border-bottom:1px solid #f0c840;padding:10px 20px;font-size:11px;color:#6b4e00;display:flex;gap:8px; }
+
+      .dm-table-wrap { overflow-x:auto;padding:16px 20px 20px; }
+      .dm-table { width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed; }
+      .dm-table col.c0 { width:150px; }
+      .dm-table col.c1 { width:90px; }
+      .dm-table col.csok { width:180px; }
+
+      .dm-table thead th { padding:8px 10px;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.4px;border-bottom:2px solid #999;vertical-align:bottom;background:#fff; }
+      .dm-table th.t-dir { background:#f5f4f0;color:#888;border-right:2px solid #999; }
+      .dm-table th.t-wave { background:#f5f4f0;color:#555;border-right:1px solid #d8d6d0;font-size:9px; }
+      .dm-table th.t-sk { background:#fff;color:#111;border-right:1px solid #d8d6d0; }
+      .dm-table th.t-sk a { color:#111;text-decoration:none;border-bottom:1px dashed #999;font-size:10px; }
+      .dm-table th.t-sk a:hover { color:#c8401a; }
+
+      .dm-table tr.dm-group td { background:#1c3d6e;color:#fff;font-weight:700;font-size:10px;letter-spacing:0.5px;text-transform:uppercase;padding:5px 10px;border-bottom:1px solid #d8d6d0; }
+      .dm-table tr.dm-data td { padding:8px 10px;vertical-align:top;border-bottom:1px solid #ebebea; }
+      .dm-table tr.dm-data:hover td { background:#f0eeea; }
+      .dm-table td.dir-cell { border-right:2px solid #999;background:#f5f4f0!important; }
+      .dm-table td.wave-cell { background:#f0f4fa!important;border-right:1px solid #d8d6d0;text-align:center;vertical-align:middle; }
+      .dm-table td.sk-cell { border-right:1px solid #d8d6d0;vertical-align:top; }
+      .dm-table td.sk-cell:last-child { border-right:none; }
+
+      .dir-n { font-weight:700;font-size:12px;color:#111;display:block; }
+      .dir-r { font-size:10px;color:#c8401a;font-family:monospace;display:block;margin-top:1px; }
+      .dir-o { font-size:10px;color:#888;display:block;margin-top:2px;line-height:1.5; }
+
+      .wave-v { display:block;font-size:14px;font-weight:700;color:#1c3d6e;font-family:monospace; }
+      .wave-s { font-size:10px;color:#888;font-family:monospace; }
+
+      .cp { display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:2px;font-size:10px;font-weight:600;font-family:monospace;margin-bottom:5px;border:1px solid;white-space:nowrap; }
+      .cp-g { background:#e8f5ec;color:#1a6e2e;border-color:#6dbf82; }
+      .cp-y { background:#fff9e0;color:#7a5c00;border-color:#f0c840; }
+      .cp-r { background:#fdecea;color:#891818;border-color:#e87070; }
+      .cp-b { background:#e8f0fb;color:#0e3d7a;border-color:#6699dd; }
+
+      .cp2 { font-size:11px;color:#444;line-height:1.5;margin-bottom:2px; }
+      .cp2 strong { font-weight:600;color:#111; }
+      .cpn { font-size:10px;color:#888;line-height:1.5;font-style:italic; }
+      .cl { display:inline-block;font-size:10px;color:#0e3d7a;font-family:monospace;text-decoration:none;margin-top:3px;border-bottom:1px solid #6699dd;word-break:break-all; }
+      .cl:hover { color:#c8401a;border-color:#c8401a; }
+      .tg-g { display:inline-block;background:#e8f5ec;color:#1a6e2e;border:1px solid #6dbf82;border-radius:2px;font-size:9px;font-family:monospace;padding:1px 4px;margin-top:2px; }
+      .tg-y { display:inline-block;background:#fff9e0;color:#7a5c00;border:1px solid #f0c840;border-radius:2px;font-size:9px;font-family:monospace;padding:1px 4px;margin-top:2px; }
+      .tg-r { display:inline-block;background:#fdecea;color:#891818;border:1px solid #e87070;border-radius:2px;font-size:9px;font-family:monospace;padding:1px 4px;margin-top:2px; }
+    </style>
+
+    <div class="dm-legend">
+      <span style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.5px">Покрытие:</span>
+      <span class="dm-badge dm-green">✓ Стандарт</span>
+      <span class="dm-badge dm-yellow">◐ Расширенная / условно</span>
+      <span class="dm-badge dm-red">✗ Исключено</span>
+      <span class="dm-badge dm-blue">↗ Переговоры</span>
+    </div>
+
+    <div class="dm-note">
+      <span>⚠️</span>
+      <span><strong>Импланты и расходные материалы:</strong> страховщики не покрывают в стандарте (хирургические сетки, металлоконструкции). Рабочая модель рынка — разделённый счёт: <b>СК оплачивает операцию, пациент — материал</b>. Так работают Скандинавия и СМ-Клиника.&nbsp;&nbsp;
+      <strong>ГК уже работает с РЕСО, Альфой, Ренессансом</strong> — задача расширить нозологии, не создавать договоры с нуля.</span>
+    </div>
+
+    <div class="dm-table-wrap">
+    <table class="dm-table">
+      <colgroup>
+        <col class="c0"><col class="c1">
+        <col class="csok"><col class="csok"><col class="csok"><col class="csok"><col class="csok">
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="t-dir">Направление</th>
+          <th class="t-wave">Выручка</th>
+          <th class="t-sk"><a href="https://www.sogaz.ru/corporate/staff/voluntary/" target="_blank">СОГАЗ</a><br><span style="font-weight:400;font-size:9px">sogaz.ru/corporate</span></th>
+          <th class="t-sk"><a href="https://reso.ru/individual/medicine/drreso/" target="_blank">РЕСО-Гарантия</a><br><span style="font-weight:400;font-size:9px">reso.ru/medicine</span></th>
+          <th class="t-sk"><a href="https://www.alfastrah.ru/corporate/clients/voluntary_medical_insurance/" target="_blank">АльфаСтрахование</a><br><span style="font-weight:400;font-size:9px">alfastrah.ru/corporate</span></th>
+          <th class="t-sk"><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank">Ингосстрах</a><br><span style="font-weight:400;font-size:9px">ingos.ru/corporate/dms</span></th>
+          <th class="t-sk"><a href="https://www.renins.ru/individuals/health/dms/" target="_blank">Ренессанс</a><br><span style="font-weight:400;font-size:9px">renins.ru/dms</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="dm-group"><td colspan="7">🟢 ПЕРВАЯ ВОЛНА — чистые нозологии, без расходных материалов, расширить по существующим договорам ГК</td></tr>
+
+        <!-- ЛОР -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">ЛОР-хирургия</span><span class="dir-r">~20 млн/год</span><span class="dir-o">Тонзилл., аденоид., ФЕСС, перегородка, полипы</span></td>
+          <td class="wave-cell"><span class="wave-v">20 млн</span><span class="wave-s">9,1%</span></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Стандарт</div><div class="cp2"><strong>«Универсальная»</strong> — плановый стационар, ЛОР входит без исключений</div><a href="https://shop.sogaz.ru/accident/dms-for-business/" target="_blank" class="cl">shop.sogaz.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Стандарт</div><div class="cp2"><strong>«Доктор РЕСО»</strong> + плановый стационар — ЛОР не в исключениях</div><div class="cpn"><span class="tg-g">РЕСО уже в базе СОК</span></div><a href="https://reso.ru/individual/medicine/drreso/faq/" target="_blank" class="cl">reso.ru — исключения</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Прямо указан</div><div class="cp2"><strong>Корп. расширенный</strong> — ЛОР прямо назван среди направлений расширенных корп. программ</div><div class="cpn"><span class="tg-g">Альфа уже в базе СОК</span></div><a href="https://dms.msk.ru/company/dms-alfastraxovanie-dlya-sotrudnikov/" target="_blank" class="cl">alfastrah корп.</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Входит</div><div class="cp2"><strong>Корп. ДМС</strong> — плановая стационарная помощь, ЛОР покрывается</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Входит</div><div class="cp2"><strong>Ренессанс Здоровье</strong> — плановая хирургия в стационарном пакете</div><div class="cpn"><span class="tg-g">Ренессанс в базе СОК</span></div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+        <!-- Хирургия чистая -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">Хирургия — чистые</span><span class="dir-r">∈ 44 млн/год</span><span class="dir-o">Холецистэктомия, варикоз, новообразования — без расходных материалов</span></td>
+          <td class="wave-cell"><span class="wave-v">44 млн</span><span class="wave-s">20,5%</span></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Стандарт</div><div class="cp2"><strong>«Стационар плановый»</strong> — холецистэктомия, варикоз: предсказуемый тариф, нет расходников</div><a href="https://shop.sogaz.ru/accident/dms-for-business/" target="_blank" class="cl">shop.sogaz.ru</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ При стационаре</div><div class="cp2"><strong>РЕСО расширенный</strong> — хирургия без имплантов не исключена, стандартное покрытие</div><div class="cpn"><span class="tg-g">РЕСО в базе СОК</span></div><a href="https://reso.ru/corporate/medicine/" target="_blank" class="cl">reso.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Входит</div><div class="cp2"><strong>Альфа корп.</strong> — «госпитализация и хирургические вмешательства» в расширенном пакете</div><div class="cpn"><span class="tg-g">Альфа в базе СОК</span></div><a href="https://www.alfastrah.ru/corporate/clients/voluntary_medical_insurance/" target="_blank" class="cl">alfastrah.ru/corp</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Входит</div><div class="cp2"><strong>Ингосстрах плановый</strong> — хирургия без расходников в стационарном блоке</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Входит</div><div class="cp2"><strong>Ренессанс Здоровье+</strong> — плановая хирургия при стационарном риске</div><div class="cpn"><span class="tg-g">Ренессанс в базе СОК</span></div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+        <tr class="dm-group"><td colspan="7">🟡 ВТОРАЯ ВОЛНА — согласование модели оплаты или тарифных условий</td></tr>
+
+        <!-- Грыжи -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">Хирургия — грыжи</span><span class="dir-r">∈ 44 млн/год</span><span class="dir-o">Грыжесечение с сетчатым имплантом (паховые, пупочные)</span></td>
+          <td class="wave-cell"><span class="wave-v">∈ 44 млн</span><span class="wave-s">модель</span></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Разделённый счёт</div><div class="cp2"><strong>СОГАЗ</strong> — операция покрывается, сетка — отдельный счёт пациенту</div><div class="cpn"><span class="tg-y">СК = операция / пациент = сетка</span></div><a href="https://shop.sogaz.ru/accident/dms-for-business/" target="_blank" class="cl">shop.sogaz.ru</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Разделённый счёт</div><div class="cp2"><strong>РЕСО</strong> — сетка как расходный материал оплачивается пациентом; операция — по плановому стационару</div><a href="https://reso.ru/corporate/medicine/" target="_blank" class="cl">reso.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Разделённый счёт</div><div class="cp2"><strong>Альфа</strong> — операция входит, расходный материал — отдельно</div><a href="https://www.alfastrah.ru/corporate/clients/voluntary_medical_insurance/" target="_blank" class="cl">alfastrah.ru/corp</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Разделённый счёт</div><div class="cp2"><strong>Ингосстрах</strong> — хирургия в плановом стационаре, сетка — за счёт пациента</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Разделённый счёт</div><div class="cp2"><strong>Ренессанс</strong> — операция по стационарному риску, сетка отдельно</div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+        <!-- Гинекология -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">Гинекология</span><span class="dir-r">~15 млн/год</span><span class="dir-o">Гистероскопия, лапароскопия, миомэктомия, кисты, эндометриоз</span></td>
+          <td class="wave-cell"><span class="wave-v">15 млн</span><span class="wave-s">6,8%</span></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенная</div><div class="cp2"><strong>СОГАЗ плановый стационар</strong> — гинекология при медицинских показаниях</div><div class="cpn"><span class="tg-r">беременность, ЭКО — исключены</span></div><a href="https://www.sogaz.ru/corporate/staff/voluntary/" target="_blank" class="cl">sogaz.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ При стационаре</div><div class="cp2"><strong>РЕСО</strong> — гинекология не в исключениях, покрывается при наличии стационарного риска</div><div class="cpn"><span class="tg-r">беременность — исключена</span></div><a href="https://reso.ru/individual/medicine/drreso/faq/" target="_blank" class="cl">reso.ru — исключения</a></td>
+          <td class="sk-cell"><div class="cp cp-g">✓ Прямо указана</div><div class="cp2"><strong>Альфа корп.</strong> — гинекология прямо названа среди направлений расширенных программ</div><a href="https://dms.msk.ru/company/dms-alfastraxovanie-dlya-sotrudnikov/" target="_blank" class="cl">alfastrah корп.</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Плановый стационар</div><div class="cp2"><strong>Ингосстрах</strong> — консультации гинеколога в базе; операции — при плановом стационаре</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенный</div><div class="cp2"><strong>Ренессанс</strong> — гинекология при медицинских показаниях в расширенном пакете</div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+        <!-- Урология -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">Урология</span><span class="dir-r">~20 млн/год ↓</span><span class="dir-o">Плановые операции (сейчас в кризисе — восстановление в приоритете)</span></td>
+          <td class="wave-cell"><span class="wave-v">20 млн</span><span class="wave-s">↓ с 27 млн</span></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенная</div><div class="cp2"><strong>СОГАЗ</strong> — урология в расширенных корп. программах, нет прямого исключения</div><div class="cpn">После восстановления направления — ДМС как инструмент наполнения расписания</div><a href="https://www.sogaz.ru/corporate/staff/voluntary/" target="_blank" class="cl">sogaz.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ При стационаре</div><div class="cp2"><strong>РЕСО расширенный</strong> — урология при показаниях, нет в исключениях</div><a href="https://reso.ru/corporate/medicine/" target="_blank" class="cl">reso.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенный корп.</div><div class="cp2"><strong>Альфа</strong> — урология в составе расширенных программ (эталон: «Мать и дитя» + Альфа)</div><a href="https://mamadeti.ru/dms-corparate/" target="_blank" class="cl">mamadeti.ru — эталон</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Плановый стационар</div><div class="cp2"><strong>Ингосстрах</strong> — консультации уролога в базе; операции при плановом стационаре</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенный</div><div class="cp2"><strong>Ренессанс</strong> — урология в расширенном стационарном риске</div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+        <tr class="dm-group"><td colspan="7">🔴 ОСОБЫЕ КЕЙСЫ — специальные условия, переговоры по каждой нозологии отдельно</td></tr>
+
+        <!-- Травматология -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">⚠️ Травматология</span><span class="dir-r">~45 млн/год · якорь</span><span class="dir-o">Операции с имплантами (Винт Герберта, канюл. винты, шейные пластины)</span></td>
+          <td class="wave-cell"><span class="wave-v">45 млн</span><span class="wave-s">20,8%</span></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Операция — да, имплант — нет</div><div class="cp2"><strong>СОГАЗ</strong> — травматология потенциально входит, но импланты — отдельный счёт пациенту</div><div class="cpn"><span class="tg-y">модель: СК = операция / пациент = имплант</span></div><a href="https://www.sogaz.ru/corporate/staff/voluntary/" target="_blank" class="cl">sogaz.ru</a></td>
+          <td class="sk-cell"><div class="cp cp-r">✗ Прямое исключение</div><div class="cp2"><strong>РЕСО</strong> — официально исключены «имплантация, ортопедические операции»</div><div class="cpn"><span class="tg-r">исключено в правилах</span></div><a href="https://reso.ru/individual/medicine/drreso/faq/" target="_blank" class="cl">reso.ru — исключения</a></td>
+          <td class="sk-cell"><div class="cp cp-b">↗ VIP/корп. переговоры</div><div class="cp2"><strong>Альфа премиум</strong> — нейрохирургия и дорогостоящие виды входят в топ-программы; травматология — переговоры</div><div class="cpn"><span class="tg-y">эталон: «Мать и дитя» + Альфа</span></div><a href="https://mamadeti.ru/dms-corparate/" target="_blank" class="cl">mamadeti.ru</a></td>
+          <td class="sk-cell"><div class="cp cp-b">↗ Корп. переговоры</div><div class="cp2"><strong>Ингосстрах</strong> — «импланты в экстренных случаях» входят; плановые — индивидуальное согласование</div><a href="https://www.ingos.ru/corporate/employees/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Ограниченно</div><div class="cp2"><strong>Ренессанс</strong> — операция без расходников; импланты — тема отдельных переговоров</div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru</a></td>
+        </tr>
+
+        <!-- Клиника боли -->
+        <tr class="dm-data">
+          <td class="dir-cell"><span class="dir-n">Клиника боли</span><span class="dir-r">∈ 52 млн анестезия</span><span class="dir-o">Блокады фасеточных суставов, проводниковые анестезии под Rg/УЗ-навигацией</span></td>
+          <td class="wave-cell"><span class="wave-v">52 млн</span><span class="wave-s">блок анест.</span></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Согласование</div><div class="cp2"><strong>СОГАЗ</strong> — блокады как дневной стационар при хроническом болевом синдроме (МКБ M54, M47)</div><a href="https://www.sogaz.ru/corporate/staff/voluntary/" target="_blank" class="cl">sogaz.ru</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Потенциально</div><div class="cp2"><strong>РЕСО</strong> — нет прямого исключения; требует прецедента согласования нозологии</div><a href="https://reso.ru/corporate/medicine/" target="_blank" class="cl">reso.ru/corporate</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ По программе</div><div class="cp2"><strong>Альфа</strong> — блокады как инъекционные процедуры при показаниях входят в амбулаторный блок</div><a href="https://www.alfastrah.ru/individuals/life/dms-online/" target="_blank" class="cl">alfastrah.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Индивидуально</div><div class="cp2"><strong>Ингосстрах</strong> — инъекционные манипуляции в стационаре при наличии показаний</div><a href="https://www.ingos.ru/health/dms" target="_blank" class="cl">ingos.ru/dms</a></td>
+          <td class="sk-cell"><div class="cp cp-y">◐ Расширенный</div><div class="cp2"><strong>Ренессанс</strong> — процедурная помощь при болевых синдромах в расширенном пакете</div><a href="https://www.renins.ru/individuals/health/dms/" target="_blank" class="cl">renins.ru/dms</a></td>
+        </tr>
+
+      </tbody>
+    </table>
+    </div>
+
+    <div style="padding:12px 20px 16px;background:#fff8e6;border-top:1px solid #f0c840;font-size:11px;color:#6b4e00;">
+      <strong>Следующий шаг (конкретное действие):</strong> передать менеджеру ГК по ДМС список нозологий первой волны (ЛОР + холецистэктомия + варикоз) для добавления в существующие договоры с РЕСО / Альфой / Ренессансом. Согласовать тариф СОК по каждой нозологии. Назначить ответственного за приём гарантийных писем в регистратуре СОК.
+    </div>
+
+    </div><!-- end light wrapper -->
+    </div><!-- end border wrapper -->
+  </div>
+  <div class="section">
+    <div class="section-title">
+      <div class="dot" style="background:var(--accent)"></div>
+      Стратегическая оценка
+    </div>
+
+    <!-- TARGET BANNER -->
+    <div style="background:linear-gradient(135deg,#1a2d1a 0%,#0d1f0d 100%);border:1px solid #2ea043;border-radius:8px;padding:16px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:11px;color:#3fb950;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:4px">Стратегический таргет</div>
+        <div style="font-size:26px;font-weight:800;color:#e6edf3;line-height:1">320 млн ₽ к 2027 году</div>
+        <div style="font-size:12px;color:#8b949e;margin-top:4px">+47% к 2025 · Центр экспертной хирургии ГК «21 Век»</div>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#e6edf3">218 млн</div>
+          <div style="font-size:10px;color:#8b949e">факт 2025</div>
+        </div>
+        <div style="font-size:20px;color:#3fb950;align-self:center">→</div>
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#f0c840">250–260 млн</div>
+          <div style="font-size:10px;color:#8b949e">безубыточность 2026</div>
+        </div>
+        <div style="font-size:20px;color:#3fb950;align-self:center">→</div>
+        <div style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#3fb950">320 млн</div>
+          <div style="font-size:10px;color:#8b949e">таргет 2027</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="table-card">
+        <h3>Операционные приоритеты 2026 — основание для роста</h3>
+        <div style="font-size:13px;color:var(--muted);line-height:1.9">
+          <p>🔴 <b style="color:var(--text)">Восстановить объём до 230–240 пациентов/мес.</b> Февраль 2025 — 20 млн при 236 пациентах. Февраль 2026 — 16,7 млн при 189. Разрыв объясняется исключительно объёмом: −47 пациентов при чеке даже выше прошлогоднего. Диагностировать потерю по каждому направлению.</p>
+          <p>🔴 <b style="color:var(--text)">Урология — принять решение.</b> Направление потеряло 6,5 млн/год при растущем рынке. В видении руководителя стоит знак вопроса. Два сценария: восстановить как полноценное направление сложной урологической хирургии — или сознательно освободить слоты для нозологий с более высоким чеком.</p>
+          <p>🟠 <b style="color:var(--text)">Единая воронка: консультация → операция → реабилитация.</b> Сейчас три направления работают в независимой логике. Переход к единому потоку увеличивает конверсию и средний доход на пациента без роста маркетинговых расходов.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <h3>«Центр экспертной хирургии» — стратегия на 2027</h3>
+        <div style="font-size:13px;color:var(--muted);line-height:1.9">
+          <p style="margin-bottom:8px">Позиционирование <b style="color:var(--text)">«когда другие не справились»</b> — это сдвиг от сервисной сети к экспертному медицинскому бренду. Три уровня, работающие одновременно:</p>
+          <p style="margin-bottom:5px">▸ <b style="color:var(--text)">Загрузка (2026).</b> Утилизация существующих мощностей. +30–40 млн без новых инвестиций через объём, стабильный чек и управляемое расписание.</p>
+          <p style="margin-bottom:5px">▸ <b style="color:var(--text)">Экспертиза (2026–2027).</b> Сложные нозологии — герниология, флебология, артроскопия, альгология. Личные бренды ведущих хирургов. Высокий чек, высокая лояльность, отделение от массового сегмента сети. Не «много хороших врачей» — а «врачи, к которым едут за сложным случаем».</p>
+          <p style="margin-bottom:8px">▸ <b style="color:var(--text)">Каналы (2026–2027).</b> ДМС как инструмент стабилизации потока, а не главный рычаг роста. Первая волна — ЛОР и абдоминальная хирургия по действующим договорам ГК. Матрица покрытия — ниже.</p>
+          <p style="padding:8px 12px;background:#1a1400;border-left:3px solid var(--orange);border-radius:3px;font-size:12px;color:var(--muted)"><b style="color:var(--orange)">Ключевое решение</b> — позиционирование «экспертного центра» внутри сети с массовым брендом требует ответа: отдельная идентичность суббренда или изменение восприятия всего филиала? Без этого решения маркетинг «сложных случаев» и найм врачей-экспертов будут работать вхолостую.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">ГК «21 Век» · СОК · Стратегический аналитический отчёт · Данные: июль 2025 – февраль 2026 · Годовой отчёт 2025 · ДМС-матрица март 2026</div>
+
+<script>
+const months = ['Июл\'25','Авг\'25','Сен\'25','Окт\'25','Ноя\'25','Дек\'25','Янв\'26','Фев\'26'];
+const months2025all = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+
+// Revenue chart
+const revCtx = document.getElementById('revenueChart').getContext('2d');
+new Chart(revCtx, {
+  type: 'bar',
+  data: {
+    labels: months2025all,
+    datasets: [
+      {
+        label: '2024',
+        data: [11.08, 11.38, 11.20, 9.69, 10.91, 10.84, 10.31, 12.84, 11.86, 12.96, 15.39, 16.63],
+        backgroundColor: 'rgba(68,76,86,0.7)',
+        borderRadius: 3
+      },
+      {
+        label: '2025',
+        data: [15.90, 20.04, 17.97, 17.67, 17.20, 16.07, 16.28, 14.10, 16.19, 18.30, 18.60, 17.56],
+        backgroundColor: 'rgba(88,166,255,0.7)',
+        borderRadius: 3
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#8b949e', font: { size: 11 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} млн ₽`
+        }
+      },
+      annotation: {
+        annotations: {
+          line1: { type: 'line', xMin: 7.5, xMax: 7.5, borderColor: '#f85149', borderWidth: 1, borderDash: [4,4] }
+        }
+      }
+    },
+    scales: {
+      x: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: '#21262d' } },
+      y: {
+        ticks: { color: '#8b949e', font: { size: 10 }, callback: v => v + ' млн' },
+        grid: { color: '#21262d' }
+      }
+    }
+  }
+});
+
+// Add 2026 points as line overlay
+const revCtx2 = document.getElementById('revenueChart');
+const existingChart = Chart.getChart(revCtx2);
+existingChart.data.datasets.push({
+  type: 'line',
+  label: '2026',
+  data: [15.23, 16.66, null, null, null, null, null, null, null, null, null, null],
+  borderColor: '#f85149',
+  backgroundColor: 'rgba(248,81,73,0.1)',
+  borderWidth: 2,
+  pointRadius: 5,
+  tension: 0.3
+});
+existingChart.update();
+
+// Directions stacked bar
+const dirCtx = document.getElementById('directionsChart').getContext('2d');
+new Chart(dirCtx, {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      { label: 'Травматология', data: [4320, 3705, 5661, 4930, 5182, 4419, 4973, 5081], backgroundColor: '#e8a838', borderRadius: 2 },
+      { label: 'ЛОР', data: [2322, 2572, 1785, 3704, 3122, 3394, 3195, 2817], backgroundColor: '#a371f7', borderRadius: 2 },
+      { label: 'Хирургия', data: [2301, 991, 2669, 3466, 3090, 2499, 1570, 2679], backgroundColor: '#58a6ff', borderRadius: 2 },
+      { label: 'Гинекология', data: [1070, 1211, 1178, 1099, 1366, 1388, 580, 1466], backgroundColor: '#f78166', borderRadius: 2 },
+      { label: 'Урология', data: [1274, 1430, 1083, 380, 1129, 1157, 875, 999], backgroundColor: '#3fb950', borderRadius: 2 },
+      { label: 'Эндоскопия', data: [497, 383, 400, 880, 598, 308, 532, 479], backgroundColor: '#79c0ff', borderRadius: 2 },
+      { label: 'Прочее', data: [479, 809, 411, 747, 811, 1000, 1502, 1141], backgroundColor: '#444c56', borderRadius: 2 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#8b949e', font: { size: 10 }, boxWidth: 10 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(0)} тыс ₽` } }
+    },
+    scales: {
+      x: { stacked: true, ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: '#21262d' } },
+      y: { stacked: true, ticks: { color: '#8b949e', font: { size: 10 }, callback: v => (v/1000).toFixed(0)+'млн' }, grid: { color: '#21262d' } }
+    }
+  }
+});
+
+// Patients + avg check
+const patCtx = document.getElementById('patientsChart').getContext('2d');
+const revenues = [16264, 14101, 16188, 18307, 18598, 17563, 15228, 16662];
+const patients = [214, 188, 197, 205, 235, 222, 188, 189];
+const avgCheck = revenues.map((r, i) => Math.round(r / patients[i]));
+
+new Chart(patCtx, {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        type: 'bar',
+        label: 'Кол-во пациентов',
+        data: patients,
+        backgroundColor: 'rgba(88,166,255,0.4)',
+        borderColor: '#58a6ff',
+        borderWidth: 1,
+        yAxisID: 'y',
+        borderRadius: 3
+      },
+      {
+        type: 'line',
+        label: 'Ср. чек (тыс ₽)',
+        data: avgCheck,
+        borderColor: '#f78166',
+        backgroundColor: 'rgba(247,129,102,0.1)',
+        borderWidth: 2,
+        pointRadius: 4,
+        yAxisID: 'y2',
+        tension: 0.3
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#8b949e', font: { size: 10 } } },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.datasetIndex === 0 ? ` Пациентов: ${ctx.parsed.y}` : ` Ср. чек: ${ctx.parsed.y} тыс ₽`
+        }
+      }
+    },
+    scales: {
+      x: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: '#21262d' } },
+      y: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: '#21262d' }, position: 'left', min: 150, max: 270 },
+      y2: { ticks: { color: '#f78166', font: { size: 10 }, callback: v => v+'тыс' }, grid: { display: false }, position: 'right', min: 60, max: 110 }
+    }
+  }
+});
+
+// Historical chart
+const histCtx = document.getElementById('historyChart').getContext('2d');
+new Chart(histCtx, {
+  type: 'bar',
+  data: {
+    labels: ['2021', '2022', '2023', '2024', '2025'],
+    datasets: [{
+      label: 'Выручка (млн ₽)',
+      data: [26.9, 56.5, 92.9, 152.0, 218.0],
+      backgroundColor: ['rgba(88,166,255,0.4)', 'rgba(88,166,255,0.5)', 'rgba(88,166,255,0.6)', 'rgba(88,166,255,0.75)', 'rgba(88,166,255,0.9)'],
+      borderColor: '#58a6ff',
+      borderWidth: 1,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} млн ₽` } }
+    },
+    scales: {
+      x: { ticks: { color: '#8b949e', font: { size: 11 } }, grid: { color: '#21262d' } },
+      y: { ticks: { color: '#8b949e', font: { size: 10 }, callback: v => v+' млн' }, grid: { color: '#21262d' } }
+    }
+  }
+});
+
+// Pie chart - structure 2025
+const pieCtx = document.getElementById('pieChart').getContext('2d');
+new Chart(pieCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Травматология 20,8%', 'Анестезия 23,8%', 'Хирургия 20,5%', 'ЛОР 9,1%', 'Гинекология 6,8%', 'Расх. мат. 8,7%', 'Урология 9,4%', 'Прочее 0,9%'],
+    datasets: [{
+      data: [20.8, 23.8, 20.5, 9.1, 6.8, 8.7, 9.4, 0.9],
+      backgroundColor: ['#e8a838','#79c0ff','#58a6ff','#a371f7','#f78166','#6e7681','#3fb950','#444c56'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { color: '#8b949e', font: { size: 10 }, boxWidth: 10, padding: 8 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed.toFixed(1)} млн ₽` } }
+    }
+  }
+});
+</script>
+</body>
+</html>
